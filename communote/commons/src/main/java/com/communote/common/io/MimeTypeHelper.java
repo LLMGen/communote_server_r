@@ -10,7 +10,11 @@ import java.util.Map;
 
 import javax.imageio.ImageIO;
 
-import org.apache.commons.imaging.ImageReadException;
+// fixed
+// import org.apache.commons.imaging.ImageReadException;
+import org.apache.commons.imaging.ImagingException;
+// fixed
+
 import org.apache.commons.imaging.Imaging;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
@@ -93,7 +97,7 @@ public class MimeTypeHelper {
             try {
                 Imaging.getImageInfo(fileData);
                 return mimeType;
-            } catch (ImageReadException e) {
+            } catch (ImagingException e) { //ImageReadException e
                 LOGGER.error("Imaging: Image seems to be invalid or unsupported", e);
             } catch (IOException e) {
                 LOGGER.error("Imaging: There was an error reading the image", e);
@@ -133,7 +137,7 @@ public class MimeTypeHelper {
                 try {
                     Imaging.getImageInfo(file);
                     return mimeType;
-                } catch (ImageReadException e) {
+                } catch (ImagingException e) {
                     LOGGER.warn("Imaging: Image seems to be invalid or unsupported: {} : {}",
                             e.getMessage(),
                             file.getAbsolutePath());
@@ -183,7 +187,7 @@ public class MimeTypeHelper {
             try {
                 Imaging.getImageInfo(fileStream, filename);
                 return mimeType;
-            } catch (ImageReadException e) {
+            } catch (ImagingException e) {
                 LOGGER.warn("Imaging: Byte array image seems to be invalid or unsupported: {}, {}",
                         e.getMessage(), filename);
             } catch (IOException e) {

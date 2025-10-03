@@ -8,7 +8,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.imaging.ImageReadException;
+// fixed
+// import org.apache.commons.imaging.ImageReadException;
+import org.apache.commons.imaging.ImagingException;
+// fixed
 import org.apache.commons.imaging.Imaging;
 import org.apache.commons.lang.ObjectUtils;
 import org.apache.commons.lang.StringUtils;
@@ -268,7 +271,7 @@ public class ConfigurationManagementImpl extends ConfigurationManagementBase {
         try {
             String mimeType = Imaging.getImageInfo(image).getMimeType();
             format = ImageFormatType.fromMimeType(mimeType);
-        } catch (IllegalArgumentException | ImageReadException | IOException e) {
+        } catch (Exception e) {   // IllegalArgumentException | ImagingException | IOException e
             LOGGER.warn(e.getMessage());
             format = ImageFormatType.png;
         }

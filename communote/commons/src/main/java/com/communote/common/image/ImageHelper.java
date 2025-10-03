@@ -14,8 +14,8 @@ import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
 
-import org.apache.commons.imaging.ImageReadException;
-import org.apache.commons.imaging.ImageWriteException;
+// import org.apache.commons.imaging.ImageReadException;
+// import org.apache.commons.imaging.ImageWriteException;
 import org.apache.commons.imaging.Imaging;
 import org.apache.commons.imaging.common.ImageMetadata;
 import org.apache.commons.imaging.formats.jpeg.exif.ExifRewriter;
@@ -106,7 +106,9 @@ public class ImageHelper {
                     return outputStream.toByteArray();
                 }
             }
-        } catch (IOException | ImageWriteException | ImageReadException e) {
+        }
+        // IOException | ImageWriteException | ImageReadException e
+        catch (Exception e) {
             LOGGER.warn("Error reading image: {}", e.getMessage());
         }
         return result;
